@@ -11,6 +11,7 @@ interface ProjectDetail {
   kicker: string;
   title: string;
   image: string;
+  repoUrl: string;
   description: string;
   context: string;
   methodology: string[];
@@ -22,53 +23,56 @@ const projectsData: Record<string, ProjectDetail> = {
   ecobuild: {
     id: 'ecobuild',
     number: '01',
-    kicker: 'Computer Vision & Sustainability',
+    kicker: 'Computer Vision · YOLO11n & FastAPI',
     title: 'EcoBuild AI',
     image: '/src/assets/images/project_ecobuild_ai_1793297889218.jpg',
-    description: 'An AI-assisted construction-waste valorization project using computer vision to identify construction materials and support reuse and recycling decisions.',
-    context: 'Academic applied artificial intelligence project focused on circular economy challenges in modern urban construction environments.',
+    repoUrl: 'https://github.com/maramkssm/Ecobuild-IA',
+    description: 'Functional prototype (V0) for construction and demolition waste identification and valorization decision support, combining an Ultralytics YOLO11n object-detection model with a rule-based recommendation module in a browser dashboard.',
+    context: 'Developed on GitHub (maramkssm/Ecobuild-IA) to explore how computer vision and explicit decision rules can support construction-waste sorting, reuse, and recovery workflows.',
     methodology: [
-      'Visual dataset collection and annotation of construction demolition debris (rebar, timber, concrete, gypsum).',
-      'YOLO convolutional object detection pipeline adapted for multi-class identification in varied lighting conditions.',
-      'Classification decision matrix routing reusable structural materials to recovery pipelines versus aggregate recycling.',
-      'Automated visual volume estimation to calculate salvageable weight fractions and diversion metrics.'
+      'Image upload and visual detection of construction-waste categories with bounding boxes, predicted classes, and confidence scores.',
+      'Ultralytics YOLO11n inference served via a Python FastAPI backend to an interactive JavaScript/HTML/CSS browser dashboard.',
+      'Manual class review, false-positive marking, and user-entered material assessments for transparent conditional reuse and recycling suggestions.',
+      'Browser-persisted analysis history with filtering, comparison, and dashboard visualizations.'
     ],
-    technologies: ['Python', 'Computer Vision', 'YOLO', 'Data Analysis', 'OpenCV'],
-    keyOutcomes: 'Provides automated material categorization from standard site photography, helping reduce landfill contributions through timely salvage identification.'
+    technologies: ['Python', 'YOLO11n', 'FastAPI', 'JavaScript', 'HTML', 'CSS'],
+    keyOutcomes: 'Demonstrates an end-to-end computer vision and decision-support prototype helping distinguish reusable structural waste from aggregate recycling streams.'
   },
-  ml: {
-    id: 'ml',
+  glowmetrics: {
+    id: 'glowmetrics',
     number: '02',
-    kicker: 'Model Training & Statistical Modeling',
-    title: 'Machine Learning & Data Analysis',
-    image: '/src/assets/images/project_ml_analytics_1793297890040.jpg',
-    description: 'An academic machine learning workflow involving data exploration, preprocessing, model training, and evaluation.',
-    context: 'Comprehensive end-to-end predictive modeling laboratory investigating supervised classification algorithms, feature importance, and diagnostic performance metrics.',
+    kicker: 'Exploratory Data Analysis · Streamlit & Plotly',
+    title: 'GlowMetrics — Sephora Dataset Analysis',
+    image: '/src/assets/images/project_glowmetrics_1796926635161.jpg',
+    repoUrl: 'https://github.com/maramkssm/Glow-Metrics-Data-Analysis',
+    description: 'Interactive exploratory data analysis project built around the Sephora product dataset, comparing Skincare and Makeup catalogs across pricing, brands, ratings, ingredients, and product attributes.',
+    context: 'Published on GitHub (maramkssm/Glow-Metrics-Data-Analysis) combining Jupyter Notebook exploration with a structured 9-tab Streamlit and Plotly analytics dashboard.',
     methodology: [
-      'Exploratory data analysis (EDA) with distribution diagnostics, missing-value imputation, and variance filtering.',
-      'Feature engineering: normalization, categorical one-hot encoding, and correlation matrix pruning.',
-      'Model training with cross-validation across tree-based ensembles, support vector machines, and linear estimators.',
-      'Evaluation via precision-recall curves, confusion matrices, and ROC-AUC analysis.'
+      'Exploratory analysis of price distributions, outlier detection, brand representation, and subcategory breakdowns.',
+      'Correlation matrices and interactive scatter plots inspecting relationships between price, ratings, review counts, and user favorites.',
+      'Ingredient frequency comparisons across Skincare and Makeup categories with interactive ingredient search.',
+      'Shared category, brand, and USD price-range filters across seven analytical dashboard views.'
     ],
-    technologies: ['Python', 'Pandas', 'NumPy', 'scikit-learn', 'Matplotlib'],
-    keyOutcomes: 'Demonstrated rigorous experimental methodology, reproducible workflows, and statistical validation of model generalization.'
+    technologies: ['Python', 'Jupyter Notebook', 'Streamlit', 'Pandas', 'NumPy', 'Plotly'],
+    keyOutcomes: 'Delivered a reproducible data analysis workflow and multi-view interactive dashboard translating complex catalog attributes into clear visual insights.'
   },
-  web: {
-    id: 'web',
+  namib: {
+    id: 'namib',
     number: '03',
-    kicker: 'Interactive Client Interfaces',
-    title: 'Web Development',
-    image: '/src/assets/images/project_web_dev_1793297889936.jpg',
-    description: 'Web development projects focused on building responsive interfaces and practical digital applications.',
-    context: 'Design-driven modern web projects combining semantic structure, clean user interaction patterns, and responsive layouts.',
+    kicker: 'Nuit de l\'Info 2026 · Progressive Web App',
+    title: 'Namib — Field Companion',
+    image: '/src/assets/images/project_namib_1796926636061.jpg',
+    repoUrl: 'https://github.com/maramkssm/Nuit-de-l-info-2026',
+    description: 'Mobile-first digital field companion built for the Nuit de l\'Info 2026 challenge to prepare and monitor expeditions in isolated environments.',
+    context: 'Published on GitHub (maramkssm/Nuit-de-l-info-2026) integrating mission preparation, orientation, hydration tracking, GPS monitoring, weather views, and offline capabilities in a responsive web simulation.',
     methodology: [
-      'Component-driven architecture prioritizing semantic HTML and accessible ARIA attributes.',
-      'Responsive design systems built using CSS custom properties, fluid typographic clamps, and CSS Grid.',
-      'Client-side state management, async data fetching, and native browser API integrations.',
-      'Cross-browser performance optimization and strict adherence to zero-dependency principles.'
+      'Responsive mobile-first interface built with semantic HTML, custom styling, and native browser APIs.',
+      'Offline-ready Progressive Web App setup using a web app manifest and custom Service Worker.',
+      'Modular interactive views covering vigilance cockpit, compass & camp return, GPS route tracking, weather forecasts, and SOS preparedness.',
+      'Lightweight Node.js server setup (server.mjs) for local and cross-device preview.'
     ],
-    technologies: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'Angular'],
-    keyOutcomes: 'Delivered intuitive, performant interfaces with fluid mobile layouts, accessible focus management, and elegant micro-interactions.'
+    technologies: ['HTML', 'CSS', 'JavaScript', 'PWA', 'Service Worker', 'Node.js'],
+    keyOutcomes: 'Delivered a cohesive, resilient multi-module web application designed for both desktop and mobile screens with offline support.'
   }
 };
 
@@ -137,6 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalMethodology = document.getElementById('modal-project-methodology');
   const modalOutcomes = document.getElementById('modal-project-outcomes');
   const modalTags = document.getElementById('modal-project-tags');
+  const modalGithub = document.getElementById('modal-project-github') as HTMLAnchorElement | null;
 
   function openProjectModal(projectId: string) {
     const data = projectsData[projectId];
@@ -172,6 +177,10 @@ document.addEventListener('DOMContentLoaded', () => {
         tag.textContent = tech;
         modalTags.appendChild(tag);
       });
+    }
+
+    if (modalGithub) {
+      modalGithub.href = data.repoUrl;
     }
 
     modalBackdrop.classList.add('active');
